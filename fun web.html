@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Proposal 💖</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      width: 90%;
+      height: 60vh; /* IMPORTANT for movement area */
+    }
+
+    h1 {
+      font-size: 6vw;
+    }
+
+    p {
+      font-size: 4vw;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 4vw;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: white;
+      color: #ff4d6d;
+    }
+
+    #noBtn {
+      background: #ff4d6d;
+      color: white;
+      position: relative;
+    }
+
+    #result {
+      display: none;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Question -->
+  <div class="container" id="questionBox">
+    <h1>Can I officially call you my favorite person? </h1>
+    <p>From Tushar</p>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="showResult()">Yes </button>
+      <button id="noBtn">No </button>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div id="result">
+    <h1>Yay! I knew you'd say YES! </h1>
+    <p>Congrats, you’ re officially my favorite person </p>
+
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const container = document.querySelector(".container");
+
+    function moveButton() {
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const maxX = container.clientWidth - btnWidth;
+      const maxY = container.clientHeight - btnHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // PC
+    noBtn.addEventListener("mouseover", moveButton);
+
+    // Mobile
+    noBtn.addEventListener("touchstart", moveButton);
+
+    function showResult() {
+      document.getElementById("questionBox").style.display = "none";
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
